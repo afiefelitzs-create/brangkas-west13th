@@ -1,0 +1,30 @@
+body {
+  background: #0a0f1f;
+  color: #00ffc8;
+  font-family: Arial;
+  text-align: center;
+}
+
+input, select, button {
+  padding: 10px;
+  margin: 5px;
+  background: #111;
+  color: #00ffc8;
+  border: 1px solid #00ffc8;
+}
+
+button:hover {
+  background: #00ffc8;
+  color: black;
+}
+
+table {
+  margin: auto;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+td, th {
+  border: 1px solid #00ffc8;
+  padding: 10px;
+}

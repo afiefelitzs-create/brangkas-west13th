@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>📦 Brangkas</h1>
+
+<input id="name" placeholder="Nama">
+<select id="type">
+  <option>Deposit</option>
+  <option>Withdraw</option>
+</select>
+<select id="category">
+  <option>Uang</option>
+  <option>Senjata</option>
+  <option>Barang</option>
+</select>
+
+<input id="item" placeholder="Item">
+<input id="amount" type="number" placeholder="Jumlah">
+
+<button onclick="kirim()">Submit</button>
+
+<script>
+async function kirim(){
+  await fetch("/add",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      name:name.value,
+      type:type.value,
+      category:category.value,
+      item:item.value,
+      amount:amount.value
+    })
+  });
+  alert("Tercatat!");
+}
+</script>
+</body>
+</html>

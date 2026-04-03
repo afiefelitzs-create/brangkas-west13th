@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>👮 Admin Panel</h1>
+<table id="t"></table>
+
+<script>
+async function load(){
+  let res = await fetch("/logs");
+  let data = await res.json();
+
+  let html = `<tr>
+  <th>Nama</th><th>Tipe</th><th>Kategori</th><th>Item</th><th>Jumlah</th><th>Aksi</th></tr>`;
+
+  data.forEach(d=>{
+    html+=`<tr>
+      <td>${d.name}</td>
+      <td>${d.type}</td>
+      <td>${d.category}</td>
+      <td>${d.item}</td>
+      <td>${d.amount}</td>
+      <td><button onclick="hapus(${d.id})">X</button></td>
+    </tr>`;
+  });
+
+  t.innerHTML = html;
+}
+
+async function hapus(id){
+  await fetch("/delete/"+id,{method:"DELETE"});
+  load();
+}
+
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Brangkas West13th</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>🔐 Brangkas West13th</h1>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+
+<script>
+async function login(){
+  let res = await fetch("/login",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      username:user.value,
+      password:pass.value
+    })
+  });
+
+  if(!res.ok) return alert("Login gagal");
+
+  let data = await res.json();
+  if(data.role==="admin"){
+    location.href="admin.html";
+  }else{
+    location.href="dashboard.html";
+  }
+}
+</script>
+</body>
+</html>
